@@ -1,0 +1,11 @@
+{
+  "piano": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+  "bell": "Percussion/Glock/glock_medium_C5.wav",
+  "drum": "Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+  "cello": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+  "bow": "Strings/Cello Section/trem/trem_D2_v2_1.wav",
+  "pluck": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR1.wav",
+  "fiddle": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+  "metal": "VSCO 1 Percussion/varMetal/various/bell_tree_metalscrape1.wav",
+  "CC0": "LICENSE"
+}

@@ -1,0 +1,22 @@
+#watch svg{stroke-width:1.7}
+#theater{background:#100e0d;color:#fff6e0;border:1px solid #8d806b;padding:0;max-width:96vw;width:min(1200px,94vw,calc((100dvh - 128px)*16/9));min-width:min(94vw,450px);max-height:92dvh;touch-action:pan-y pinch-zoom;overflow-y:auto;box-shadow:0 3px 48px #000b}
+#theater::backdrop{background:#060405e6}
+#theater header{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 14px}
+#theater h2{font:700 clamp(13px,2vw,18px)/1.25 Plex,monospace;letter-spacing:.08em;margin:0}
+#theater button{font-size:14px;gap:8px;padding:6px;transform:none}
+#theater button span{font-size:22px}
+#theater video{display:block;width:100%;aspect-ratio:16/9;background:black;object-fit:contain}
+#theater details{font-size:15px}
+#theater summary{cursor:pointer;padding:14px 16px}
+#theater p{margin:5px 18px 19px}
+#theater video:focus-visible,#theater summary:focus-visible{outline:3px solid #ffdfae;outline-offset:-4px}
+body:has(#watch) #home h1{width:min(34vw,39vh);margin-bottom:3.25vh}
+body:has(#watch) #home nav{gap:.27vh}
+@media(max-aspect-ratio:1/1){body:has(#watch) #home h1{width:min(50vw,31vh)}body:has(#watch) #home{top:5vh}}
+@media(max-height:540px) and (orientation:landscape){body:has(#watch) #home h1{width:min(27vh,26vw)}}
+@media(max-height:440px) and (orientation:landscape){
+ body:has(#watch) #home h1{width:min(24vw,49vh)}
+ #theater header{padding-block:0}
+ #theater{max-height:98dvh}
+}
+@media(max-width:360px) and (orientation:portrait){body:has(#watch) #home{top:1vh}body:has(#watch) #home h1{width:43vw}}

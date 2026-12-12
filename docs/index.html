@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stay Tuned — A Backrooms Horror Game</title>
+<meta name="theme-color" content="#100e08">
+<meta name="description" content="Find the television. Tune it. Get to the red door. Play a first-person Backrooms horror game with five shifting worlds and three hand-inked nightmares.">
+<link rel="canonical" href="https://kevintngo.github.io/stay-tuned/">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stay Tuned">
+<meta property="og:title" content="Stay Tuned — A Backrooms Horror Game">
+<meta property="og:description" content="Find the television. Tune it. Get to the red door. Explore five shifting worlds and escape three cartoon nightmares in this first-person browser game.">
+<meta property="og:url" content="https://kevintngo.github.io/stay-tuned/">
+<meta property="og:image" content="https://kevintngo.github.io/stay-tuned/opengraph.jpg">
+<meta property="og:image:secure_url" content="https://kevintngo.github.io/stay-tuned/opengraph.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stay Tuned. A grinning cartoon rabbit leans around a corner in a dark yellow hallway.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stay Tuned — A Backrooms Horror Game">
+<meta name="twitter:description" content="Five tapes. Three monsters. Find the red door. Play in your browser.">
+<meta name="twitter:image" content="https://kevintngo.github.io/stay-tuned/opengraph.jpg">
+<meta name="twitter:image:alt" content="A grinning cartoon rabbit peers into the yellow Backrooms beside the title Stay Tuned.">
+
+<link rel="stylesheet" href="game.css"></head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2L22 12 5 22z"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M1 6h6m4 0h12M1 12h13m4 0h5M1 18h4m4 0h14M7 4h4v4H7zM14 10h4v4h-4zM5 16h4v4H5z"/></symbol>
+<symbol id="control" viewBox="0 0 24 24"><path d="M1 5h22v14H1zM4 9h2m2 0h2m2 0h2m2 0h3M4 12h3m2 0h2m2 0h2m2 0h3M7 15.5h10"/></symbol>
+<symbol id="phones" viewBox="0 0 24 24"><path d="M3 15v-4a9 9 0 0118 0v4M3 12h4v9H5a2 2 0 01-2-2zM21 12h-4v9h2a2 2 0 002-2z"/></symbol>
+<symbol id="tape" viewBox="0 0 32 20"><circle cx="7" cy="10" r="5.7"/><circle cx="25" cy="10" r="5.7"/><path d="M7 15.7h18"/></symbol>
+<symbol id="battery" viewBox="0 0 36 19"><path d="M1 2h29v15H1zM33 6v7"/><path d="M4 5h6v9H4zM12 5h6v9h-6zM20 5h6v9h-6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M22 12H3l7-7M3 12l7 7"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5h14v14H5z"/></symbol>
+<symbol id="use-icon" viewBox="0 0 24 24"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v8c0 9-9 9-12 5l-5-7q-1-4 5 0z"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.5 6.5L14 14l-7 3.5L10 10z"/></symbol>
+<symbol id="torch" viewBox="0 0 24 24"><path d="M7 2h10v5l-2.5 4v10h-5V11L7 7zM7 6h10M12 13v3"/></symbol>
+<symbol id="run" viewBox="0 0 24 24"><circle cx="15" cy="3.5" r="1.8"/><path d="M5 11l3-4 5 .5 4 5h5M14 8l-4 6 6 2-2 6M10 14l-3 5H1"/></symbol>
+<symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</defs></svg>
+<canvas id="video" role="img" aria-label="Stay Tuned. First person maze. Press P to pause. Hold Q for directions. Guided play is available in Settings." tabindex="-1"></canvas>
+<div id="announce" role="status" aria-atomic="true" class="sr"></div>
+<div id="cover"><img src="broadcast.png" alt=""><div id="shade"></div></div>
+<div id="snow"></div>
+<div id="osd" aria-hidden="true">
+<i></i><i></i><i></i><i></i>
+<div class="tl"><b></b>REC<span id="counter">00:00:00</span></div>
+<div class="tr">SP <svg><use href="#tape"/></svg><svg><use href="#battery"/></svg></div>
+<div class="br" id="stamp">11:48 PM<br>OCT 31 1997</div>
+<div class="bl" id="recommend"><svg><use href="#phones"/></svg>Headphones recommended</div>
+</div>
+<div id="hud" role="region" aria-label="Game" hidden>
+<div id="mission"><small id="chapter"></small><div id="goal"></div><span id="trackhint"></span></div>
+<div id="dot"></div><div id="stamina"><div></div></div>
+<div id="target"></div><div id="warning"></div>
+<button id="guide" hidden>Follow signal</button>
+<div id="tracker"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" stroke-dasharray="1 4.5" stroke-width="5"/><path d="M40 6L50 30 40 24 30 30z" fill="currentColor" stroke="none"/></svg><span></span></div>
+<div id="subtitle"></div>
+<div id="mobile" role="group" aria-label="Touch controls">
+<div id="stick" role="group" aria-label="Movement">
+<button data-step="0 1" aria-label="Step forward"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-7 6 7" stroke-width="3"/></svg></button><button data-step="1 0" aria-label="Step right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-7 6 7" stroke-width="3"/></svg></button><button data-step="0 -1" aria-label="Step back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-7 6 7" stroke-width="3"/></svg></button><button data-step="-1 0" aria-label="Step left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-7 6 7" stroke-width="3"/></svg></button><i></i></div>
+<button data-key="ShiftLeft" aria-pressed="false"><svg><use href="#run"/></svg>Run</button>
+<button data-key="KeyQ" aria-pressed="false"><svg><use href="#compass"/></svg>Track</button>
+<button data-key="KeyF" aria-pressed="false"><svg><use href="#torch"/></svg>Light</button>
+<button data-key="KeyE"><svg><use href="#use-icon"/></svg>Use</button>
+<button data-key="Escape" aria-label="Pause"><svg><use href="#pause-icon"/></svg></button></div>
+</div>
+<main id="menu">
+<div id="home">
+<h1 ><span class="sr">Stay Tuned</span><canvas aria-hidden="true" id="logo" width="1040" height="1030"></canvas></h1>
+<nav>
+<button id="start" class="primary"><svg><use href="#play"/></svg><span>Play tape</span></button>
+<button id="rewind" hidden><svg><use href="#return"/></svg>New tape</button>
+<button id="watch" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM6 4v16M18 4v16M2 9h4m-4 6h4m12-6h4m-4 6h4"/><path fill="currentColor" stroke="none" d="M10 8l6 4-6 4z"/></svg>Trailer</button>
+<button data-open="controls"><svg><use href="#control"/></svg>Controls</button>
+<button data-open="options"><svg><use href="#settings"/></svg>Settings</button>
+</nav>
+</div>
+<section id="controls" hidden>
+<h2>Controls</h2>
+<p>Find the television and tune it. Get through the red exit before they catch you.</p>
+<dl><dt>Move</dt><dd>W A S D</dd><dt>Look</dt><dd>Mouse / Arrows</dd><dt>Sprint</dt><dd>Shift</dd><dt>Interact</dt><dd>E</dd><dt>Track route</dt><dd>Hold Q</dd><dt>Flashlight</dt><dd>F</dd><dt>Pause</dt><dd>Esc / P</dd></dl>
+<p id="touchtext">Tracking reveals the next turn. They can hear your signal. Guided play is available in Settings.</p>
+<button class="back"><svg><use href="#return"/></svg>Back</button>
+</section>
+<section id="options" hidden>
+<h2>Settings</h2>
+<label>Master volume <output></output><input type="range" id="volume"></label>
+<label>Score volume <output></output><input type="range" id="score"></label>
+<label>Look sensitivity <output></output><input type="range" id="sense" min="5"></label>
+<label>Brightness <output></output><input type="range" id="brightness"></label>
+<label>Camera motion <input type="checkbox" id="motion"></label>
+<label>Tape effects <input type="checkbox" id="vhs"></label>
+<label>Direction captions <input type="checkbox" id="captions"></label>
+<label>Guided play <input type="checkbox" id="guided" aria-describedby="help"></label>
+<div id="help">Follow the signal with one button. Monsters cannot catch you in this mode.</div>
+<label>Fullscreen <input type="checkbox" id="full"></label>
+<button class="back"><svg><use href="#return"/></svg>Back</button>
+</section>
+<section id="paused" hidden><small>Playback interrupted</small><h2>Paused</h2>
+<p id="reminder"></p>
+<nav><button id="resume" class="primary"><svg><use href="#play"/></svg>Resume</button>
+<button data-open="controls"><svg><use href="#control"/></svg>Controls</button>
+<button data-open="options"><svg><use href="#settings"/></svg>Settings</button>
+<button id="quit"><svg><use href="#stop"/></svg>Stop tape</button></nav></section>
+<section id="fail" hidden><small id="casualty"></small><h2>Signal lost</h2><p id="tip"></p>
+<nav><button class="primary" id="retry"><svg><use href="#play"/></svg>Retry area</button>
+<button class="back"><svg><use href="#stop"/></svg>Stop tape</button></nav></section>
+<section id="end" hidden><small>05 / 05 &nbsp; ● &nbsp; Transmission complete</small><h2>Off air</h2><p id="stats"></p>
+<p>You got out. At 6 AM, every television on the block turned on. Something was wearing your face.</p>
+<button class="back primary"><svg><use href="#stop"/></svg>Eject tape</button></section>
+<section id="error" hidden><h2>No signal</h2><p id="errortext"></p></section>
+</main>
+<button type="button" id="intertitle" hidden><span></span><strong></strong><em></em></button>
+<dialog id="theater" aria-labelledby="theater-heading">
+  <header><h2 id="theater-heading">Gameplay trailer</h2><button type="button" id="dismiss" aria-label="Close trailer">Close <span aria-hidden="true">×</span></button></header>
+  <video id="feature" controls playsinline preload="none" aria-label="Stay Tuned gameplay trailer, 35 seconds" poster="opengraph.jpg">
+    <track kind="captions" label="English" srclang="en" src="trailer.vtt">
+  </video>
+  <details><summary>Trailer description</summary>
+  <p>A camera records a smiling poster in a maze of yellow rooms. A three-note tune plays as the camera finds a television. Tuning it sends the picture into static.</p>
+  <p>In a flooded corridor, a grinning cartoon cat stands still. The camera looks away for an instant. The cat is suddenly inches away.</p>
+  <p>Pink light fills a landscape of floating stairs. A sun-faced figure charges through a party hall and recoils from the flashlight. Drums accelerate as a rabbit chases the camera through the maze.</p>
+  <p>At a red exit, the sound cuts out. The camera is back at the smiling poster. A footstep comes from the left. The rabbit lunges into the lens. Two bells ring over the words “Stay Tuned.”</p></details>
+</dialog>
+
+<div id="glass" aria-hidden="true"></div>
+<script src="game.js"></script>
+</body></html>
