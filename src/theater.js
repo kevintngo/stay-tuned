@@ -3,7 +3,10 @@ if(trailer){
  const watch=document.getElementById('watch'),feature=trailer.querySelector('video');
  function openTrailer(play){
   if(!trailer.open)trailer.showModal();
-  if(!feature.hasAttribute('src'))feature.src='trailer.mp4';
+  if(!feature.hasAttribute('src')){
+   feature.poster=feature.dataset.poster;
+   feature.src='trailer.mp4?v=2';
+  }
   if(play)feature.play().catch(()=>{});
  }
  watch.onclick=()=>openTrailer(true);

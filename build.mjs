@@ -16,7 +16,7 @@ if(!process.argv.includes('--test')){
  const page=html.replace('<!--metadata-->',read('src/social.html','utf8'))
   .replace('<style>/*style*/</style>','<link rel="stylesheet" href="game.css">')
   .replace('#ART#','broadcast.png').replace('<!--watch-->',watch).replace('<!--theater-->',read('src/theater.html','utf8'))
-  .replace('<script>/*game*/</script>','<script src="game.js"></script>');
+  .replace('<script>/*game*/</script>','<script src="game.js?v=2"></script>');
  write('docs/index.html',page);
  write('docs/game.css',css+'\n'+read('src/theater.css','utf8'));
  write('docs/game.js',game+'\n'+read('src/theater.js','utf8')+'\n/*\n'+licenses+'\n*/');

@@ -119,16 +119,16 @@
 <button type="button" id="intertitle" hidden><span></span><strong></strong><em></em></button>
 <dialog id="theater" aria-labelledby="theater-heading">
   <header><h2 id="theater-heading">Gameplay trailer</h2><button type="button" id="dismiss" aria-label="Close trailer">Close <span aria-hidden="true">×</span></button></header>
-  <video id="feature" controls playsinline preload="none" aria-label="Stay Tuned gameplay trailer, 35 seconds" poster="opengraph.jpg">
-    <track kind="captions" label="English" srclang="en" src="trailer.vtt">
+  <video id="feature" controls playsinline preload="metadata" aria-label="Stay Tuned gameplay trailer, 35 seconds" data-poster="trailer-poster.jpg">
+    <track kind="captions" label="English" srclang="en" src="trailer.vtt?v=2">
   </video>
   <details><summary>Trailer description</summary>
-  <p>A camera records a smiling poster in a maze of yellow rooms. A three-note tune plays as the camera finds a television. Tuning it sends the picture into static.</p>
+  <p>A grinning rabbit peers around a corner beside the words “Stay Tuned.” A tape clicks. Golden rings hover over still water in pink sunlight. The camera cuts to a poster reading “Keep smiling. You are on camera.” Down a yellow corridor, a television shows color bars. Tuning it fills the screen with static.</p>
   <p>In a flooded corridor, a grinning cartoon cat stands still. The camera looks away for an instant. The cat is suddenly inches away.</p>
   <p>Pink light fills a landscape of floating stairs. A sun-faced figure charges through a party hall and recoils from the flashlight. Drums accelerate as a rabbit chases the camera through the maze.</p>
   <p>At a red exit, the sound cuts out. The camera is back at the smiling poster. A footstep comes from the left. The rabbit lunges into the lens. Two bells ring over the words “Stay Tuned.”</p></details>
 </dialog>
 
 <div id="glass" aria-hidden="true"></div>
-<script src="game.js"></script>
+<script src="game.js?v=2"></script>
 </body></html>
